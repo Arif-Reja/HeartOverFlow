@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>When Coding makes Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+         * { box-sizing: border-box; }
+    body{
+        margin:0;
+        font-family:'Poppins', sans-serif;
+        background: radial-gradient(circle at top, #ff758c, #ff7eb3, #ffd1dc);
+        color:#fff;
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition: background 0.6s ease,color 0.6s ease;
+    }
+    body.night{
+        background: radial-gradient(circle at top, #1b1f3b, #0d0f23);
+color: #f6d6ff;
+    }
+    .center{
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+ h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+ p{
+    max-width: 520px;
+    line-height: 1.6;
+ }
+ button{
+    padding: 14px 30px;
+    border: none;
+    border-radius: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+ }
+ button:hover{
+    transform: scale(1.08);
+ }
+
+.hidden{
+    display: none;
+}
+#toggleTheme {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 999;
+  background: #fff;
+  color: #ff4d6d;
+  border-radius: 30px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+.bg-heart{
+    position: fixed;
+    bottom: -20px;
+    font-size: 1.2rem;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+@keyframes floatUp{
+to{
+    transform: translateY(-110vh);
+    opacity:0;
+}
+}
+#gameArea{
+    width:100%;
+    max-width: 600px;
+    height: 60vh;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.heart{
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    animation: fall linear;
+}
+@keyframes fall{
+    from{
+        top:-40px;
+    }
+    to{
+        top:100%;
+    }
+}
+#yes{
+    background: linear-gradient(135deg, #ff4d6d, #ff758c);
+    color: #fff;
+}
+#no{
+    background: #fff;
+    color: #ff4d6d;
+    position:relative;
+     transition: left 0.25s ease, top 0.25s ease;
+}
+.spark{
+    position: fixed;
+    width:2px;
+    height:18px;
+    background: gold;
+    transform-origin: bottom center;
+    animation:sparkMove 1.6s ease-out forwards;
+    pointer-events: none;
+}
+@keyframes sparkMove{
+    from{
+        transform:scaleY(0);
+        opacity:1;
+    }
+    to{
+        transform: scaleY(1) translateY(-140px);
+        opacity:0;
+    }
+}
+footer{
+    position: fixed;
+    bottom: 10px;
+    left:0;
+    width:100%;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity:0.85;
+}
+#entryScreen{
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #ff758c, #ff7eb3, #ffd1dc);
+  z-index: 1000;
+  animation: fadeIn 1s ease;
+}
+
+    </style>
+</head>
+<body>
+    <button id="toggleTheme">🌙 Night Mode</button>
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c1c6a3b33.mp3" type="audio/mpeg">
+</audio>
+<div id="entryScreen" class="center">
+  <h1>HeartOverFlow</h1>
+  <p style="font-size: larger;">When Coding Makes Love✨</p>
+  <button id="enterBtn">Enter ❤️</button>
+</div>
+<div id="gameScreen" class="center hidden">
+    <h1>Catch the Hearts 💖</h1>
+    <p>For <b>User</b> 💕</p>
+<h2>💗 <span id="score">0</span> / 10</h2>
+<div id="gameArea"></div>
+</div>
+<div id="proposalScreen" class="center hidden" style="position:relative">
+    <h1>User ❤️</h1>
+    <p>Will you be my Valentine?</p>
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 🙈</button>
+</div>
+<div id="finalScreen" class="center hidden">
+    <h1>User 💞</h1>
+    <p>You just made my heart explode with happiness 🥹💖</p>
+    <p style="font-size:clamp(1.2rem,4vw,1.5rem);margin-top: 15px">I love you forever, ever and ever ❤️✨</p>
+    <p style="margin-top:10px;max-width:600px">From this moment on, every smile of mine has your name written on it. I promise to choose you, support you, and love you — today, tomorrow, and always 💕</p>
+<p style="margin-top:8px;max-width:600px">You are not just my Valentine… you are my favorite story, my safe place, my forever 🌹</p>
+</div>
+<footer id="footer" class="hidden">
+    Made with ❤️ by Arif Reja · <span id="todayDate"></span>
+</footer>
+<script>
+    document.getElementById('enterBtn').onclick = () => {
+  document.getElementById('entryScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.remove('hidden');
+};
+    const tog=document.getElementById('toggleTheme');
+    tog.onclick=()=>document.body.classList.toggle('night');
+let score = 0;
+const area=document.getElementById('gameArea');
+const scoreEl=document.getElementById('score');
+
+
+function createHeart(){
+const h=document.createElement('div');
+h.className='heart';
+h.innerText='❤️';
+h.style.left=Math.random()*90+'%';
+h.style.animationDuration=(Math.random()*2+3)+'s';
+h.onclick=()=>{h.remove();score++;scoreEl.innerText=score;if(score>=10)endGame()};
+area.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+const gameInterval=setInterval(createHeart,700);
+
+function endGame(){
+clearInterval(gameInterval);
+document.getElementById('gameScreen').classList.add('hidden');
+document.getElementById('proposalScreen').classList.remove('hidden');
+}
+
+const noBtn = document.getElementById('no');
+const proposalBox = document.getElementById('proposalScreen');
+
+noBtn.onmouseover = () => {
+    const maxX = proposalBox.clientWidth - noBtn.offsetWidth;
+    const maxY = proposalBox.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+};
+function startFireworks(){
+setInterval(()=>{
+const cx=Math.random()*innerWidth;
+const cy=Math.random()*innerHeight*0.65;
+for(let i=0;i<16;i++){
+const s=document.createElement('div');
+s.className='spark';
+s.style.left=cx+'px';
+s.style.top=cy+'px';
+s.style.transform=`rotate(${i*22.5}deg)`;
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1600);
+}
+},1100);
+}
+
+
+function startLoveRain(){
+setInterval(()=>{
+const h=document.createElement('div');
+h.className='bg-heart';
+h.innerText=['💖','❤️','💕','💘'][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+'vw';
+h.style.animationDuration=(Math.random()*3+4)+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),9000);
+},300);
+}
+
+document.getElementById('yes').onclick=()=>{
+document.getElementById('proposalScreen').classList.add('hidden');
+document.getElementById('finalScreen').classList.remove('hidden');
+document.getElementById('footer').classList.remove('hidden');
+const music=document.getElementById('bgMusic');
+music.volume=0.8;
+music.play();
+
+startFireworks();
+startLoveRain();
+
+document.getElementById('todayDate').innerText=new Date().toDateString();
+};
+
+
+console.assert(document.getElementById('todayDate')!==null,'todayDate element missing');
+console.assert(typeof startFireworks==='function','startFireworks missing');
+console.assert(typeof startLoveRain==='function','startLoveRain missing');
+</script>
+</body>
+</html>
